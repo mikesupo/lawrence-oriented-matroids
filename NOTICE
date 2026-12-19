@@ -1,0 +1,14 @@
+The two largest counts of 2-neighborly reorientations in Lawrence oriented matroids
+Copyright 2026 Michael S. Moniz
+Solo Artificial Intelligence Laboratory (S.A.I.L.)
+
+The software in this distribution, including Lean, C, C++, Python and
+build scripts, is licensed under Apache License 2.0. See LICENSE.
+The paper and documentation are licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Michael S. Moniz directed the work. Claude and ChatGPT (Astra) assisted
+with mathematical arguments, programming, writing and verification.
+The preprint gives the division of work and credits earlier results.
+The archive includes no third-party programs from the cited researchers.
