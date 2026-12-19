@@ -1,0 +1,121 @@
+PASS 60 sources, kernel
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking SAIL_Roudneff_Foundation_v0_1
+Checking Core
+Checking Columns
+Checking Search
+Checking Grid
+Checking Matrix
+Checking Tallies
+Checking Statement
+Checking Structure
+Checking Extremal
+Checking Fast
+Checking Replay
+Checking Caps6
+Checking Case6x9
+Checking Case6x10
+Checking Caps7
+Checking Case7x10
+Checking Case7x11
+Checking Case7x12
+Checking Caps8
+Checking Case8x11
+Checking Case8x12
+Checking Case8x13
+Checking Kernel
+Checking KernelCorollary
+Checking Flow
+Checking Ladder
+Checking Endpoint
+Checking Reverse
+Checking Boards
+Checking Realize
+Checking Reflect
+Checking Double
+Checking Induct
+Checking Theorem
+Checking Fibers
+Checking Multiplicity
+Checking AllSizes
+SAIL.Lawrence.Finite.Long.all_sizes    [Classical.choice, Quot.sound, propext]
+Checking Formula
+Checking Signed
+SAIL.Lawrence.Finite.Long.Signed.Iso.trans    [Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.from_cross    [Quot.sound, propext]
+Checking Choices
+Checking Preserve
+SAIL.Lawrence.Finite.Long.Signed.Iso.score    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.Iso.choices    [Classical.choice, Quot.sound, propext]
+Checking Ordered
+SAIL.Lawrence.Finite.Long.Signed.board_iff    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.reorient    [Classical.choice, Quot.sound, propext]
+Checking Mirror
+SAIL.Lawrence.Finite.Long.Signed.reversal    [Quot.sound, propext]
+Checking Initial
+SAIL.Lawrence.Finite.Long.Signed.initial_iso    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.board_toggle    [Classical.choice, Quot.sound, propext]
+Checking Normalize
+SAIL.Lawrence.Finite.Long.Signed.normalize_to    [Classical.choice, Quot.sound, propext]
+Checking Classes
+SAIL.Lawrence.Finite.Long.Signed.flat_to_standard    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.single_to_standard    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.classify_from_ranking    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.Classification.same_class    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.two_classes    [Classical.choice, Quot.sound, propext]
+Checking Labels
+SAIL.Lawrence.Finite.Long.Signed.lift_bijection    [Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.ordered_catalog    [Classical.choice, Quot.sound, propext]
+Checking Examples
+SAIL.Lawrence.Finite.Long.Signed.demo_iso    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.demo_fixed_impossible    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.both_sides    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.Finite.Long.Signed.demo_distinct    [Classical.choice, Quot.sound, propext]
+PASS rejected incorrect inverse label
+PASS rejected wrong active bit after reversing the first four labels
+PASS rejected switching an unrelated column
+PASS kernel-only ranks 6 through 8 for all label counts in scope
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Paths
+Checking Eliminate
+SAIL.Lawrence.OM.path_elimination    [Classical.choice, Quot.sound, propext]
+Checking Circuits
+Checking LawrenceOM
+SAIL.Lawrence.OM.path_iff    [Quot.sound, propext]
+SAIL.Lawrence.OM.minimal    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.eliminate    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.lawrence_axioms    [Classical.choice, Quot.sound, propext]
+Checking UniformOM
+SAIL.Lawrence.OM.support_realized    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.lawrence_independent    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.lawrence_uniform    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.lawrence_rank    [Classical.choice, Quot.sound, propext]
+Checking OMScore
+SAIL.Lawrence.OM.switch_family    [Quot.sound, propext]
+SAIL.Lawrence.OM.balanced_iff    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.qualifying_iff    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.abstract_score    [Classical.choice, Quot.sound, propext]
+Checking OMExample
+SAIL.Lawrence.OM.Example.worked    [Quot.sound, propext]
+SAIL.Lawrence.OM.Example.first_three    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.Example.fails_elimination    [Quot.sound, propext]
+Checking TransportOM
+SAIL.Lawrence.OM.Equivalent.trans    [Quot.sound, propext]
+SAIL.Lawrence.OM.Equivalent.uniform    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.Equivalent.score_eq    [Classical.choice, Quot.sound, propext]
+Checking ActionsOM
+SAIL.Lawrence.OM.Moves.laws    [Quot.sound, propext]
+SAIL.Lawrence.OM.reoriented_axioms    [Quot.sound, propext]
+Checking Dictionary
+SAIL.Lawrence.OM.moves_iff    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.equivalent_iff    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.fixed_iff    [Classical.choice, Quot.sound, propext]
+Checking MatroidResult
+SAIL.Lawrence.OM.IsLawrence.laws    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.IsLawrence.uniform    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.from_classification    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.abstract_extrema    [Classical.choice, Quot.sound, propext]
+PASS rejected wrong sign on the shared label
+PASS rejected retaining the eliminated label
+PASS rejected inventing a sign on the surviving label 2
+PASS 28 audited results, kernel route

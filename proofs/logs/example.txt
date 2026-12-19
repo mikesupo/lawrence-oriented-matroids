@@ -1,0 +1,4 @@
+PASS r=2, n=4, 256 matrices, 16 distinct labeled families, 384 C3 checks
+PASS removing the two circuits on {0,2,3} preserves C0-C2 and violates C3
+PASS r=3, n=5, 32768 matrices, 64 distinct labeled families, 3840 C3 checks
+PASS r=3, n=6, 262144 matrices, 512 distinct labeled families, 276480 C3 checks

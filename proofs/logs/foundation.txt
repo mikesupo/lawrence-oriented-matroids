@@ -1,0 +1,30 @@
+PASS 8 sources, foundation
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking SAIL_Roudneff_Foundation_v0_1
+Checking Paths
+Checking Eliminate
+SAIL.Lawrence.OM.path_elimination    [Classical.choice, Quot.sound, propext]
+Checking Circuits
+Checking LawrenceOM
+SAIL.Lawrence.OM.path_iff    [Quot.sound, propext]
+SAIL.Lawrence.OM.minimal    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.eliminate    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.lawrence_axioms    [Classical.choice, Quot.sound, propext]
+Checking UniformOM
+SAIL.Lawrence.OM.support_realized    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.lawrence_independent    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.lawrence_uniform    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.lawrence_rank    [Classical.choice, Quot.sound, propext]
+Checking OMScore
+SAIL.Lawrence.OM.switch_family    [Quot.sound, propext]
+SAIL.Lawrence.OM.balanced_iff    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.qualifying_iff    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.abstract_score    [Classical.choice, Quot.sound, propext]
+Checking OMExample
+SAIL.Lawrence.OM.Example.worked    [Quot.sound, propext]
+SAIL.Lawrence.OM.Example.first_three    [Classical.choice, Quot.sound, propext]
+SAIL.Lawrence.OM.Example.fails_elimination    [Quot.sound, propext]
+PASS rejected wrong sign on the shared label
+PASS rejected retaining the eliminated label
+PASS rejected inventing a sign on the surviving label 2
+PASS 16 audited results, foundation route
