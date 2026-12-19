@@ -1,0 +1,4 @@
+PASS (6,9) complete signed-minor histogram against split circuits
+PASS (7,12) entire distribution totals 2^24 boards, maximum 134, second 122
+PASS (7,12) all 1024 predicted second-value boards by signed minors
+PASS agreement of the two separate Quill identities for 22655 pairs

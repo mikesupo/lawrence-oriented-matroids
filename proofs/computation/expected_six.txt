@@ -1,0 +1,9 @@
+PASS (6,9) signed minors, all 1024 boards, exact sets [(14, 128), (18, 64)], f(W)=14
+PASS (6,10) signed minors, all 32768 boards, exact sets [(16, 256), (20, 128)], f(W)=16
+PASS (6,11..200) all nine endpoint pattern pairs per size, four compatible patterns, double ruled out by deletion of 5
+PASS (6,11) interior deletion on all 256 backgrounds with two exceptions, both gaps remain nonconstant
+PASS (6,12) interior deletion on all 512 backgrounds with two exceptions, both gaps remain nonconstant
+PASS (6,13) interior deletion on all 1024 backgrounds with two exceptions, both gaps remain nonconstant
+PASS (6,14) interior deletion on all 2048 backgrounds with two exceptions, both gaps remain nonconstant
+PASS (6,15) interior deletion on all 4096 backgrounds with two exceptions, both gaps remain nonconstant
+PASS (6,16) interior deletion on all 8192 backgrounds with two exceptions, both gaps remain nonconstant

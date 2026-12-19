@@ -1,0 +1,10 @@
+PASS 80 full upper tails, all scores and multiplicities, including 33 cases at ranks 15-17
+PASS unpruned (6,9) 7 bins, 1024 boards
+PASS unpruned (7,10) 16 bins, 4096 boards
+PASS unpruned (7,11) 43 bins, 262144 boards
+PASS unpruned (8,11) 31 bins, 16384 boards
+PASS unpruned (8,12) 148 bins, 2097152 boards
+PASS unpruned (9,12) 54 bins, 65536 boards
+PASS unpruned (10,13) 84 bins, 262144 boards
+PASS unpruned (11,14) 129 bins, 1048576 boards
+PASS top two in 12 direct distributions, 8 complete distributions with 512 bins and 3757056 boards

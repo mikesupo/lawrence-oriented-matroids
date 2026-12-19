@@ -1,0 +1,2 @@
+PASS all 262144 board and difference-word pairs at (6,9)
+PASS 24000 seeded mask sequences, 300 per case, full lengths and prefixes
