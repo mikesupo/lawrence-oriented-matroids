@@ -1,0 +1,404 @@
+S.A.I.L. / PREPRINT 1.0 / 18 DECEMBER 2026
+Michael S. Moniz
+
+
+1  The two largest counts of 2-neighborly reorientations in Lawrence oriented matroids
+Theorems A–C   /   k = 2
+
+Michael S. Moniz   ·   Solo Artificial Intelligence Laboratory (S.A.I.L.)
+
+At rank 9 on 14 labels the largest count is 2,214. The next is 2,184. Exactly 2,048 labeled boards attain the maximum and 4,096 attain second place. We identify every board attaining either value and prove the same two-to-one ratio throughout the range of Theorem B.
+
+The two values
+
+Let f(M) count subsets of labels whose reorientation leaves each circuit with at least three entries of each sign. Count complementary subsets separately. Write c(r,n) for this count on the alternating oriented matroid [Q]. Indices start at zero and w = n−r−1.
+
+Theorem A. For every Lawrence oriented matroid M of rank 6 ≤ r ≤ 17 on n ≥ r+1 ordered labels, f(M) ≤ c(r,n). Equality holds exactly when each active board column is constant. There is one empty board at n = r+1 and exactly 2^(n−3) maximizing labeled boards at n ≥ r+2. Every board maximizes at these two smallest sizes.
+
+Theorem B. For 6 ≤ r ≤ 17 and n ≥ r+3, the second largest distinct value is
+
+    c(r,n)-\delta_r,\qquad \delta_6=4,\qquad \delta_r=(r-3)(r-4)\quad(7\leq r\leq17).
+
+The boards at second place
+
+Theorem C. In the range of Theorem B, choose an arbitrary constant color for each active column and invert exactly one of the following two cells. This gives every board attaining second place, each exactly once.
+
+Rank | First allowed cell | Second allowed cell | Second-place boards
+6 | (2, 3) | (2, n−5) | 2^(n−2)
+7 through 17 | (0, w) | (r−2, r−1) | 2^(n−2)
+
+Diagram. For rank 6 on 11 labels the alternatives are (2,3) and (2,6). For rank 9 on 14 labels they are (0,4) and (7,8). Each board uses just one change.
+
+Among Lawrence oriented matroids of fixed rank and size, each of the two values is realized by one class up to reorientation and relabeling. The board counts retain the given order.
+
+Preprint 1.0. Lean 4.19.0 checks the classification for ranks 6–17 using compiled finite decisions. A second proof checks ranks 6–8 by kernel reduction. Both cover every label count in the stated ranges. This work has not undergone peer review.
+
+
+2  A circuit test with five running counts
+The board and its reorientations
+
+Use zero-based indices. A Lawrence oriented matroid (LOM) is represented by an r by n sign matrix A. On an increasing basis the chirotope is the product of the selected entries in successive rows. A reorientation multiplies selected columns by −1 [HM, §2.1].
+
+Active cells
+
+Write h(i,j) = 1 when row i changes sign between columns j and j+1, and 0 otherwise. The board has bit h(i,j) XOR h(i+1,j) at each active cell
+
+    0\leq i\leq r-2,\qquad 1\leq j-i\leq w,\qquad w=n-r-1.
+
+Only entries of a row i in columns i through n−r+i can occur on a basis. The usable rows at a gap form an interval. Its successive XORs determine the usable h values up to a common toggle, absorbed by column reorientation. We set inactive board bits and h(0,j) to zero, then recover h by prefix XOR. The active bits parameterize the 2^((r−1)w) labeled reorientation classes [HM, Thms. 2.18, 2.20 and Rem. 2.19].
+
+Greedy form of the top-travel criterion
+
+On a support x₀ < … < xᵣ the ratio of consecutive circuit signs is −A(i,xᵢ)A(i,xᵢ₊₁) [HM, Eq. 3]. Thus a one-signed circuit supplies r strictly increasing gaps with changes in successive rows. Conversely, starting at column 0, take the first row-0 change, then the first row-1 change starting at its right endpoint, and continue. Induction puts every greedy gap at or before the corresponding witness gap. Each chosen interval contains exactly one change in its row, so the starting column and successive right endpoints give a one-signed circuit [HM, Rem. 2.2 and Lem. 2.3].
+
+A reorientation qualifies iff no further set of at most two flips can produce such a circuit. Fix the first original sign. Each difference q of successive original signs is a free bit. At a prefix, let a, b, c be the largest matched row counts when the last label stays unflipped and at most 0, 1, 2 earlier labels flip. Let d, e be the maxima with the last label flipped and at most 0, 1 earlier flips. Start with five zeros.
+
+    F(x)=x+(h(x,j)\oplus q),\qquad G(x)=x+(h(x,j)\oplus q\oplus 1).
+
+    S'=(F(a),\max(F(b),G(d)),\max(F(c),G(e)),G(a),\max(G(b),F(d))).
+
+Both maps are nondecreasing since increments are 0 or 1. The old endpoint now costs one earlier flip if flipped. This proves the update and shows that equal states have identical good continuations. Any entry reaching r kills the word permanently. Double the survivors for the two initial signs.
+
+
+3  How to bound every unfinished board
+Symmetry and finite verification
+
+An exact permutation of an initial segment
+
+Let j be the first nonconstant gap, or n−1 if none exists. Extend every earlier constant column to all rows with its value qℓ, taking zero at empty gaps. Set dⱼ = 0 and choose dℓ XOR dℓ₊₁ = qℓ. Give column ℓ ≤ j entries (−1)^(i dℓ) in row i. Column j is all positive. Complete the suffix from there with the prescribed gap data. Let A₀ replace these initial columns by positive ones.
+
+Put marked labels (dℓ = 1) first in decreasing order, followed by all others in increasing order. Let φ map labels to their positions in this order. It fixes every label ≥ j. On an increasing basis, each marked label at position i contributes i inversions, exactly its exponent in the matrix product. Moreover, the increasing-basis product for A₀ depends only on the number of labels below j and the selected suffix, since all columns below j coincide. It is invariant under sorting φ of the basis. Including the inversion sign gives
+
+    \chi_A(x_0,\ldots,x_{r-1})=\chi_{A_0}(\varphi(x_0),\ldots,\varphi(x_{r-1})).
+
+Thus these representatives differ by an exact relabeling. In particular every column-constant board attains c. The argument allows the removal of an initial constant segment only. A constant column between nonconstant columns need not be removable.
+
+An upper bound on completions
+
+With t gaps left and state S, put U = 0 for a dead state and U = 2^t if max(S)+t < r. These rules cover t = 0. Otherwise use the update T on page 2 and set
+
+    U(t,S)=\max_h\{U(t-1,T(S,h,0))+U(t-1,T(S,h,1))\}.
+
+The mask h is arbitrary on the distinct rows in S. Both difference branches use that same mask. Its complement swaps the branches. Every fixed suffix is allowed, so induction bounds its good completions by U, even though the recurrence may adapt later choices to each prefix.
+
+A profile records the multiplicity of every surviving state at a fixed depth. Its potential P is the sum of U weighted by these word multiplicities. Extend every state by the same legal column and both differences. Identical profiles at the same depth have the same counts for every common suffix. Board counts can therefore be added separately. Page 9 gives the precise bookkeeping.
+
+Set the cutoff K = (c−δᵣ)/2. Keep every child with P ≥ K, including equality. At depth n−1 the potential counts survivors exactly. The new search starts at the empty prefix and considers every legal next column, including both colors. It uses no relabeling reduction.
+
+Why the threshold matters. At (8,11) the doubled root bound is 468. The maximum is 462 and the second value is 442. A branch that can still reach 442 must survive even when 444 has become impossible.
+
+
+4  From 78 finite cases to every size
+Proof of the upper bounds
+
+The search covers r+3 ≤ n ≤ 2r−3 for each rank. At all 78 sizes, the only boards reaching the second threshold are the three families on page 1, with the stated scores and multiplicities. The last two columns refer to the largest finite size in each row.
+
+Rank | Finite sizes | Cases | Gap | Max at 2r−3 | Second at 2r−3
+6 | 9 | 1 | 4 | 18 | 14
+7 | 10–11 | 2 | 12 | 112 | 100
+8 | 11–13 | 3 | 20 | 598 | 578
+9 | 12–15 | 4 | 30 | 2,942 | 2,912
+10 | 13–17 | 5 | 42 | 13,770 | 13,728
+11 | 14–19 | 6 | 56 | 62,360 | 62,304
+12 | 15–21 | 7 | 72 | 275,960 | 275,888
+13 | 16–23 | 8 | 90 | 1,200,740 | 1,200,650
+14 | 17–25 | 9 | 110 | 5,158,260 | 5,158,150
+15 | 18–27 | 10 | 132 | 21,940,544 | 21,940,412
+16 | 19–29 | 11 | 156 | 92,591,026 | 92,590,870
+17 | 20–31 | 12 | 182 | 388,259,254 | 388,259,072
+
+Induction in rank and size
+
+The rank-5 bound is 2 for n ≥ 7 (page 8). At n = r+1 no cells are active. At r+2 each active column has one cell, so page 3 applies to every board. These cases and the finite table start the induction. For n ≥ 2r−2 delete either endpoint e. Its contraction also removes the corresponding outer row up to global sign, so both minors are LOMs. By [HKM, Lem. 3.15] and induction,
+
+    f(M)\leq f(M\backslash e)+f(M/e)\leq c(r,n-1)+c(r-1,n-1)=c(r,n).
+
+The last equality follows from Pascal’s identity. For m ≥ 2s−3, c(s,m) is twice the sum of binomial coefficients with top m−1 and lower indices 0 through s−5 [HKM, Thm. 3.11]. Both smaller counts lie in this range.
+
+If a column is nonconstant, two vertically adjacent cells differ. The last deletion retains offsets j−i from 1 to w−1 and the first retains 2 to w. Since w ≥ 3, some deletion retains the pair. Its rank is r, so the bound drops by δᵣ. This proves the upper bounds. There are n−3 nonempty columns (gaps 1 through n−3) for n ≥ r+2, giving the count in A.
+
+Equality at second place. If f(M) = c−δᵣ and an endpoint deletion is nonconstant, its score must be the second value and the contraction must attain its bound. Any further loss would make the displayed inequality strict at c−δᵣ.
+
+
+5  Boards that attain the second value
+Sharpness   /   Explicit constructions
+
+Ranks at least seven
+
+Let n ≥ r+3. Start with the positive matrix and negate only the entry (r−1,r−1). Its active board has just one nonzero bit at (r−2,r−1), in a column with at least two active cells. Only the basis P of the first r labels changes its chirotope sign. Therefore the only affected circuits have support P together with one tail label. In each, only the sign at that tail label changes, up to global sign.
+
+Write z for the reorientation signs. On P put yᵢ = (−1)^i zᵢ. If the smaller sign class on P has size below two, neither board passes all affected circuits. If it has size at least three, both pass them. The difference is confined to words with exactly two minority entries on P. Complement if necessary to make them negative.
+
+For the alternating board all tail labels x must then have (−1)^r zₓ = −1. The changed board requires +1 throughout. In the latter case omit an adjacent pair of P containing a negative and use three tail labels. This unaffected circuit retains the old parities on the prefix, with at most one negative there. Its tail has signs +,−,+, so it fails. The changed board gains no words. The three tail labels exist because n ≥ r+3.
+
+For the alternating choice of tail, a negative at either endpoint of P fails. Omit that endpoint and use two tail labels. Only one minority sign remains in the prefix, possibly after a global reversal, and the tail contributes one of each. Adjacent negatives also fail. Omit both and use three tail labels, leaving only the two negative tail signs.
+
+Conversely, two nonadjacent interior negatives destroy four of the r−1 sign changes of the original alternating prefix. The tail equals the last prefix sign. Thus z has r−5 changes. Two further flips can add at most four, so the alternating test still passes. Counting such interior pairs and restoring complements gives the loss
+
+    2\binom{r-3}{2}=(r-3)(r-4).
+
+Rank six
+
+Take just the bit (2,3) and call the board Wₙ. Then h = 1 only at gap 3 in rows 3 through 5. Of these rows, only row 3 is usable there. Start with the all-zero difference word or a single 1 outside gaps 0 and 2. A match of six rows after at most two flips requires an initial 1, four gains and an extra match at gap 3. Thus gaps 0,1,2 must be ones and gap 3 must stay zero. Four gains require two disjoint adjacent pairs. Only one can meet the first three gaps, forcing the original 1 to be at gap 0 or 2.
+
+This gives n−2 survivors per initial sign. The board is nonconstant, so the upper bound just proved gives f ≤ c(6,n)−4 = 2n−4. These survivors exhaust the bound. Alternatively, deleting the last label preserves this witness and contraction contributes at most two. The signed-minor base f(W₉) = 14 then gives the same upper bound.
+
+
+6  Two disjoint halves, no pruning
+Independent count   /   Direct circuit signs
+
+This check uses neither the five-entry update nor an upper bound. Split the labels into a left half of size p and a right half of size q, both smaller than r+1. A support of size r+1 takes ℓ labels on the left, with r+1−q ≤ ℓ ≤ p. If x and y are its last left and first right labels, fix its overall sign by prescribing
+
+    X_x=A(\ell-1,x),\qquad X_y=-A(\ell-1,y).
+
+The ratio across the cut is correct. Propagate the other signs independently on the two halves using the adjacent circuit ratio. For each half-word record the minimum number of negatives after reorientation over its local supports of that size. Also record the minimum number of positives. Cap each minimum at three. Because any left support combines with any right support of the complementary size, a full word qualifies exactly when the two minima sum to at least three for each sign and each split size.
+
+Make the column nearest the cut positive on each half initially. The bits in the crossing gap specify the row signs to restore on the right. Within that half a row sign cancels from each successive ratio. At a split with its crossing row negated it exchanges the positive and negative minima. This accounts for all central bits without rebuilding the half data.
+
+Rank 9 on 14 labels
+
+The cut leaves 14 bits on each half and four crossing bits. Group each half-board by the histogram of its 128 sign words over the paired minima. There are 2,720 histograms on each side. Each pair and crossing mask gives an exact count. Weight by the numbers of half-boards sharing each histogram. The integer packing uses one 16-bit field per right histogram. No partial count can exceed 2¹⁴, so adjacent fields never interact.
+
+Good choices | Labeled boards | Position
+2,214 | 2,048 | Maximum
+2,184 | 4,096 | Second
+2,154 | 2,048 | Third
+274–2,114 | 4,294,959,104 | All other counts
+
+The census gives 852 distinct values. Its 2,048 maximizing codes agree individually with the column-constant set. Across all 12 sizes, the disjoint-halves program covers 4,718,154,752 labeled boards. The complete (8,13) distribution also matches the earlier common-center enumeration in all 246 bins.
+
+
+7  One exceptional cell identifies a runner-up
+Theorem C   /   Structure and count
+
+Every listed board works
+
+Start with any choice of constant column colors. Change just one active cell from the table on page 1. Its column j has at least two active cells. The other cells in that column retain the background color. Reverse both matrix axes to send (i,j) to (r−2−i,n−2−j). This realizes label reversal up to the global sign (−1)^(r(r−1)/2). In each rank it exchanges the two allowed positions.
+
+Normalize the constant prefix as on page 3. Reverse both axes, normalize the other prefix, then reverse back. Every board column other than j is now zero. If the color behind the exception is one, multiply each entry in row i of columns 0 through j by (−1)^i. This toggles precisely board column j.
+
+Indeed the first j+1 matrix columns can be taken equal before that operation, since all earlier board bits vanish. Reversing those labels preserves the sorted product on any basis. For a basis selecting s of them, both the reversal and the row multipliers contribute the exponent s(s−1)/2. Thus we have only relabeled. The resulting single bit is a witness on page 5 or its reversal.
+
+Counting without collisions
+
+For a specified exceptional position, its original color can be recovered from any other active cell in that column, even at height two. The two choices have different nonconstant columns except when r ≥ 7 and n = 2r. There they lie at opposite ends of one column of height r−1 ≥ 6. The interior cells fix the common background, so the two families remain disjoint. Each has 2^(n−3) boards. Together they have 2^(n−2).
+
+Necessity for ranks 7 through 17
+
+The finite computation described on page 9 covers the short range. For n ≥ 2r−2 some endpoint deletion is nonconstant. Its contraction must maximize by page 4. Its rank is at least six, so its columns are constant by Theorem A. The first contraction retains all board rows except row 0, and the last contraction retains all except row r−2.
+
+If both deletions were nonconstant, every vertical pair would lie in at least one of the two constant strips. That would make the entire board column-constant.
+
+Suppose only the first deletion is nonconstant. Its contraction forces agreement below row 0. The last deletion keeps offsets 1 through w−1 and ties each top cell in columns 2 through w−1 to the cell below. Column 1 has only one cell. Hence the only possible exception is (0,w). Reversal handles the other endpoint.
+
+
+8  An interior deletion rules out two exceptions
+Theorem C   /   Necessity at rank six
+
+Why any deletion that still varies must attain second place
+
+Group the qualifying choices of a uniform oriented matroid by restriction off e. Every restriction with a qualifying lift works on deletion. If both lifts work, every circuit through e already has at least three entries of each sign off e. Removing e gives the contraction circuits up to sign. Hence f(M) ≤ f(M\e)+f(M/e) [HKM, Lem. 3.15].
+
+A uniform rank-5 contraction on at least seven labels has at most two qualifying choices [HKM, Cor. 3.17]. Every six-set supports a circuit that must split 3–3. Thus two such choices differ in an even number of places on each six-set. Comparing sets with five common elements makes all difference bits equal. The two choices agree or are complementary.
+
+Take a rank-6 runner-up with n ≥ 11. If deletion of any label e leaves a nonconstant board, the contraction bound and Theorem B force equality throughout
+
+    2n-4=f(M)\leq f(M\backslash e)+f(M/e)\leq (2(n-1)-4)+2=2n-4.
+
+What survives a deletion
+
+Delete matrix column e and keep offsets 1 through w−1 in the new board, where w = n−7. Old gaps j ≤ e−2 retain their indices and lose offset w. Gaps j ≥ e+1 shift to j−1 and lose offset 1. Surviving bits outside the merged gap are unchanged. At an interior deletion the new gap e−1 has row mask h(·,e−1) XOR h(·,e), since the intermediate signs cancel.
+
+The bases n = 9,10 follow from the search and separately by signed minors. Induct on n ≥ 11. Write (i,j) for a disagreement between rows i and i+1 at gap j. Since w ≥ 4, each disagreement survives at least one endpoint deletion.
+
+By Theorem C at (6,n−1), a nonconstant endpoint deletion has an exception at (2,3) or (2,n−6). The columns have rows 0,1,2 and 2,3,4 respectively. Each exception occurs at an end, so it creates exactly one disagreement. In original coordinates the possibilities are
+
+Deleted label | Retained offsets | Possible disagreement if nonconstant
+Last | 1 through w−1 | (1,3)  or  (2,n−6)
+First | 2 through w | (1,4)  or  (2,n−5)
+
+The lists are disjoint. The pairs (1,4) and (2,n−6) have offsets 3,2 and w−1,w−2 respectively. Both would survive both deletions, so neither occurs. Only (1,3) and (2,n−5) remain, each isolating row 2 in its column.
+
+Excluding the double case
+
+If both occur, delete label 5, counting from zero. Gap 3 stays put. Gap n−5 ≥ 6 shifts to n−6 ≥ 5, still containing both rows at offsets w−1 and w−2. Neither is the merged gap 4. Two columns still vary, contradicting Theorem C at (6,n−1) for this deletion. Exactly one exception remains.
+
+
+9  Counting all boards at or above the cutoff
+Finite proof   /   Verification algorithm
+
+The C++17 verifier enumerates every legal next column of each retained profile. Its finite range is the 78 cases on page 4 plus (6,10) and (7,12). The first extra case completes the bases of the rank-6 classification induction. The second tests the rank-7 induction boundary.
+
+Board counts and sign counts
+
+Initially the empty board has one empty word with state (0,0,0,0,0). A profile is a sorted list of pairs of state and word count. Attach four separate board multiplicities to each profile. A prefix starts in the first category and follows the table below. Page 10 explains why only the active rows matter.
+
+Category | Rule for a prefix
+Constant | All columns so far are constant.
+First | Only one column varies, exactly at the first permitted cell.
+Second | Only one column varies, exactly at the second permitted cell.
+Other | Every remaining pattern, including two varying columns.
+
+A constant column preserves the category. For the first varying column, test both the single-bit mask at the specified cell and its complement on the active rows. A further varying column sends the board to Other. The category never influences which columns or profiles are explored.
+
+Why partial evaluation is safe
+
+For a candidate column h, let x and y be the successor states from state s under differences 0 and 1. With t gaps remaining after that column, each term in the loss of potential is nonnegative by the maximum in the recurrence on page 3.
+
+    P_{\rm parent}-P_{\rm child}=\sum_s m_s\,[U(t+1,s)-U(t,x)-U(t,y)]\geq 0.
+
+Subtract terms from the budget P(parent)−K. A negative remainder rejects the column. Zero still permits a tie. States with U = 0 can be discarded because no continuation can contribute. Thus neither merging nor early rejection can lose a competitive board.
+
+Terminal check
+
+The verifier requires the alternating score for Constant, the proposed second score for both single-exception categories, and no surviving Other. It separately requires exactly 2^(n−3) boards in each of the first three categories. Every possible finalist is covered, so a wrongly predicted pattern can make the check fail.
+
+At most 30 gaps give word multiplicities and potentials bounded by 2³⁰. State indices use five base-r digits. Board multiplicities use checked unsigned 64-bit addition, including before the final stage. A failed check aborts. The verifier never stores the full board count 2²⁰⁸ for (17,31).
+
+
+10  Counting scores without specifying the winners
+Supplementary verification   /   A different state description
+
+The second verifier finds its own cutoff. It takes no predicted scores, multiplicities or cell positions as input. It uses the same greedy circuit criterion as page 2 and a different state.
+
+Keeping every endpoint that attains a maximum
+
+For each budget b = 0,1,2, let M_b be the greatest number of matched rows attainable with at most b flips. Let E_b contain every last-label flip f ∈ {0,1} achieving this maximum. Initially all maxima are zero, E₀ = {0} and E₁ = E₂ = {0,1}.
+
+Induct on gaps. For a new endpoint flip f ∈ {0,1} with f ≤ b, the previous budget is a = b−f. If M_a and E_a are exact before gap j, the best new count with endpoint f is
+
+    V_b(f)=M_a+\mathbf{1}\{\exists e\in E_a:\ h(M_a,j)\oplus q\oplus e\oplus f=1\}.
+
+Every history at M_a has an endpoint in E_a, and each endpoint in that set is realized. Every other history starts at most at M_a−1 and can gain only one row. At best it ties, with the same new endpoint f. Thus V_b(f) is exact. Maximize over f and retain every maximizing f. Since M₀ ≤ M₁ ≤ M₂, the word fails precisely when M₂ reaches r. Failure is permanent.
+
+Which rows can affect the decision?
+
+At gap j choose h(i+1,j) freely for each active cell (i,j), setting all other row changes to zero. The board bits are consecutive XORs, so these choices give each legal column exactly once.
+
+Only rows max(0,j−w) through min(j,r−1) matter. Before gap j no history has matched more than j rows. A count x below the lower limit satisfies x+(n−1−j) < r. Even gaining one at every remaining gap cannot take it to r. Its descendants stay below the limit and cannot displace a history capable of reaching r. The outside choices therefore leave every final decision unchanged.
+
+Counting all ties
+
+The continuation table tries all assignments on the rows named by the three maxima. Equal rows receive equal bits. The two choices of q use complementary patterns. The induction on page 3 bounds all completions. Child histograms are built in full before testing the bound.
+
+On the zero board, test every single-cell change in a column of height at least two. Set the cutoff to the largest score found. At or above it, both searches give exactly two scores. The 2^(n−3) boards at c and the 2^(n−2) at c−δᵣ are exhausted by the distinct constructions on pages 3, 5 and 7. No further board can tie either score.
+
+Largest case | Board bits | Maximum | Second | Winners | Runners-up
+(17,31) | 208 | 388,259,254 | 388,259,072 | 268,435,456 | 536,870,912
+
+
+11  What the direct tests check
+Evidence and limits   /   Computation
+
+Both complete searches use the greedy circuit criterion and a relaxed bound. To check these shared assumptions we also compute circuit signs directly on smaller instances and on selected boards at higher ranks.
+
+Complete distributions and exact sets
+
+The two searches agree on both scores and multiplicities at all 80 sizes. With pruning switched off, the second verifier matches every one of 512 occupied bins in eight complete split-circuit distributions, covering 3,757,056 boards. The top two scores and counts match in all 12 distributions on page 6.
+
+Claude’s direct circuit test compared the actual board codes at or above the second value with the predicted sets at 14 sizes through (12,15). Every code and score agreed. Both rank-6 bases were also checked by signed maximal minors over all 33,792 boards.
+
+Direct checks in ranks 13 through 17
+
+For n = r+3 the board width is two. Choose four backgrounds whose columns are all zero, all one or alternating in either phase. Take every board within two cell changes of one of these backgrounds. For each selected board, compare all 2ⁿ reorientations.
+
+The direct test forms each circuit from signed maximal minors. For both global circuit signs and all assignments on the two omitted labels, mark the reorientations producing a one-signed circuit and those within two flips of one. The other test walks the gaps and marks the same two sets from greedy matches. It compares membership word by word, then checks the surviving count with the budget program.
+
+Rank | Labels | Boards tested | Board and sign pairs | Top score | Second score
+13 | 16 | 1,204 | 78,905,344 | 53,310 | 53,220
+14 | 17 | 1,408 | 184,549,376 | 114,410 | 114,300
+15 | 18 | 1,628 | 426,770,432 | 239,936 | 239,804
+16 | 19 | 1,864 | 977,272,832 | 495,254 | 495,098
+17 | 20 | 2,116 | 2,218,786,816 | 1,011,254 | 1,011,072
+
+All 3,886,284,800 pairs agreed. These 8,220 selected boards recover the same two leading scores at the five sizes shown. The test does not enumerate every board at those sizes. The exhaustive comparison still rests on the two searches.
+
+Scope of verification
+
+The two C++ searches cover the 78 sizes on page 4 and two additional sizes, (6,10) and (7,12). The Lean proof independently certifies the required finite cases and extends the result by induction. Page 13 describes the computational assumptions.
+
+
+12  Comparison with earlier work
+
+Hernández-Ortiz, Knauer and Montejano [HKM, Lemma 3.15 and Theorem 3.16] established the deletion–contraction inequality and a finite reduction. Their Corollary 3.17 and Theorems 4.1 and 4.4 cover the rank-5 bound for n ≥ 7, rank 6 for n ≥ 9 and the uniform case (7,10) at k = 2.
+
+For t = n+1−r and u = r−3, add the following correction to the sum of binomials on page 4 before doubling [Q, Thm. 1]. Binomials outside 0 ≤ b ≤ a are zero.
+
+    \binom{n-2t}{t}+2\binom{n-2t-1}{t-1}+\binom{u}{t+2}+\binom{u-1}{t+1}+n\binom{u}{t}.
+
+The alternating formula is a separate result. The companion proof [Q, Lean] starts from alternating signed circuits. Its theorems paper_formula and exact_cutoff establish the count and the cutoff for the correction terms. The full comparison of different boards here uses the proof on page 13.
+
+Counting ties with a fixed label order
+
+Hernández-Ortiz and Montejano [HM, §§2.4–2.5] give the board parametrization and a finite reduction within Lawrence oriented matroids. Their Corollary 2.26 proves the rank-7 bound for n ≥ 11. The following k = 2 counts agree with Theorem A after restoring the one designated alternating class excluded in their statements.
+
+Rank, labels | Result in [HM] | Other ties | All ties | Second value here
+
+7, 11 | Theorem 2.25 | 255 | 256 | 100
+
+8, 11 | Theorem 2.27(a) | 255 | 256 | 442
+
+8, 12 | Theorem 2.27(c) | 511 | 512 | 468
+
+9, 12 | Theorem 2.28(a) | 511 | 512 | 1,464
+
+The relabeling on page 3 exhibits all those ties. Each constant-column board is an alternating representative after relabeling. Once we have constructed 2ⁿ⁻³ such boards, the earlier counts already exclude any additional ties at the four sizes shown.
+
+The scope of the extension
+
+At (9,13), Theorem 2.28(c) of [HM] concerns k = 3. At k = 2 their discussion identifies 2²⁸ matrices at (8,13) and 2⁴⁰ at (9,15) for a direct search. The two largest scores here are respectively 598 and 578, and 2,942 and 2,912. The public programs [HM, code] permit computations at different thresholds.
+
+Our statements concern the maximum, the next distinct value and all equality cases in the stated range. We make no priority claim. The comparison is limited to the cited sources and does not assess any additional doctoral material.
+
+13  Formal verification and reproducibility
+
+The proof starts with sign matrices. The signed circuits satisfy the circuit axioms C0–C3, including weak elimination [OM]. For r ≤ n the resulting oriented matroid is uniform of rank r. A signed permutation preserves its score. The final theorem explicitly requires a Lawrence representation up to signed permutation. The circuit axioms alone do not imply our extremal result.
+
+Source | Theorem | What it proves
+
+LawrenceOM.lean | lawrence_axioms | The circuit axioms for a sign matrix
+
+AllSizes.lean | all_sizes | Ranking, board counts and multiplicities
+
+Classes.lean | two_classes | One signed permutation class at each level
+
+MatroidResult.lean | abstract_extrema | Transfer to abstract matroids of Lawrence type
+
+Rebuild the proofs
+
+Extract the proof archive. On x86-64 Linux, use Lean 4.19.0 with lean and leanc on PATH, and Python 3.10 or newer. The verifier builds in a temporary directory from the supplied sources. It checks the reported dependencies and, with --negative, requires false examples to fail.
+
+python3 verify.py --foundation --negative    Circuit foundation, independent of the search
+
+python3 verify.py --negative --jobs 2    Ranks 6–17, including compiled decisions
+
+python3 verify.py --kernel --negative    Ranks 6–8, kernel reduction throughout
+
+The full result uses Lean.ofReduceBool for finite computations and therefore trusts the compiler and runtime. The smaller build avoids that dependency. Both allow propext, Classical.choice and Quot.sound. The C++ and Python checks in computation/ provide separate evidence. Lean does not import the result tables as hypotheses.
+
+Research contributions
+
+Michael S. Moniz directed the research. Claude contributed the initial rank-8 search, the permutation argument, circuit controls, the rank-6 repair and the conjectured equality patterns. ChatGPT (Astra) developed the prefix and deletion arguments, witnesses, finite verifiers, split census, higher-rank checks and Lean formalization. Both systems assisted with drafting and verification.
+
+References and software
+
+[HKM] Hernández-Ortiz, Knauer & Montejano. On k-neighborly reorientations of oriented matroids. EJC 118 (2024), 103938.
+https://arxiv.org/abs/2306.00414v2
+
+[HM] Hernández-Ortiz & Montejano. New results on k-Roudneff’s conjecture. arXiv:2509.20255v2 (2025).
+https://arxiv.org/abs/2509.20255v2
+
+[HM, code] Rangel-h. Lawrence-k-neighborly, computational files for §2.5. Revision f0f69b0e.
+https://github.com/Rangel-h/Lawrence-k-neighborly/tree/f0f69b0e714d1ae5bd20400a3ae633e681163cc1
+
+[Q] Moniz. Counting 2-neighborly reorientations of alternating oriented matroids. DOI 10.5281/zenodo.25316193.
+https://doi.org/10.5281/zenodo.25316193
+
+[Q, Lean] Moniz. QuillPaper.lean, v1.0. Theorems paper_formula and exact_cutoff.
+https://github.com/mikesupo/two-neighborly-reorientations/blob/v1.0/proofs/QuillPaper.lean
+
+[OM] Björner, Las Vergnas, Sturmfels, White & Ziegler. Oriented Matroids, 2nd ed., §1.1, p. 4.
+https://assets.cambridge.org/97805217/77506/excerpt/9780521777506_excerpt.pdf#page=4
+
+© 2026 Michael S. Moniz    /    Paper and documentation under CC BY-NC-SA 4.0    /    Code under Apache 2.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
