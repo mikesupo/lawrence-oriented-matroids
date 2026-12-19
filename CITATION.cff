@@ -9,3 +9,18 @@ authors:
 version: "1.0"
 date-released: 2026-12-18
 license: Apache-2.0
+repository-code: "https://github.com/mikesupo/lawrence-oriented-matroids"
+url: "https://suposystem.ai/research/lawrence-oriented-matroids/"
+preferred-citation:
+  type: generic
+  title: "The two largest counts of 2-neighborly reorientations in Lawrence oriented matroids"
+  authors:
+    - family-names: Moniz
+      given-names: Michael S.
+      orcid: "https://orcid.org/0009-0002-7869-5183"
+  year: 2026
+  version: "1.0"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25404374"
+  url: "https://zenodo.org/records/25404374"

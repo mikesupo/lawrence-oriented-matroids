@@ -3,7 +3,7 @@
 [Michael S. Moniz](https://orcid.org/0009-0002-7869-5183) · Solo Artificial Intelligence Laboratory (S.A.I.L.)  
 Preprint v1.0 · December 18, 2026 · No peer review or priority claimed
 
-[Read the paper](SAIL_Roudneff_First_and_Second_v1_0.pdf) · [Download the proof archive](https://github.com/mikesupo/lawrence-oriented-matroids/raw/main/SAIL_Roudneff_Proofs_v1_0.zip) · [Try the interactive board](https://suposystem.ai/research/lawrence-oriented-matroids/#one-cell)
+[Zenodo · DOI 10.5281/zenodo.25404374](https://doi.org/10.5281/zenodo.25404374) · [Read the paper](SAIL_Roudneff_First_and_Second_v1_0.pdf) · [Download the proof archive](https://github.com/mikesupo/lawrence-oriented-matroids/raw/main/SAIL_Roudneff_Proofs_v1_0.zip) · [Try the interactive board](https://suposystem.ai/research/lawrence-oriented-matroids/#one-cell)
 
 In rank 9 on 14 labels, a board with constant columns has 2,214 qualifying reorientations. Changing either of two particular cells brings the count down to 2,184. No board has a score in between. The interactive example lets you try all 32 single-cell changes.
 
@@ -23,6 +23,10 @@ python3 verify.py --kernel --negative
 ```
 
 The full proof uses compiled finite decisions and depends on Lean.ofReduceBool. The kernel-only route covers ranks 6 through 8. Both handle all label counts in scope. Start with lean/MatroidResult.lean for the combined theorem, abstract_extrema. The archive README explains the proof structure and gives further tests.
+
+## How to cite
+
+Moniz, M. S. (2026). *The two largest counts of 2-neighborly reorientations in Lawrence oriented matroids* (Version 1.0) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25404374
 
 ## Earlier work and credits
 
